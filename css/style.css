@@ -1,0 +1,644 @@
+:root {
+  --bg-primary: #ffffff;       /* Pure White Background */
+  --accent:     #FF69B4;       /* Hot Pink Highlight (Buttons aur Links ke liye) */
+  --accent-hover: #C71585;     /* Dark Pink (Hover state ke liye) */
+  --bg-card:    #FFF0F5;       /* Light Pink (Cards aur Light sections ke liye) */
+  --text-main:  #2B2D42;       /* Dark Charcoal (Main content parhne ke liye) */
+  --text-muted: #7D7F9A;       /* Grayish Pink (Subtitles aur Secondary text ke liye) */
+}
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-primary);
+  font-family: 'Poppins', sans-serif;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+}
+
+
+#mainNav {
+  background-color: var(--bg-primary);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  padding: 15px 0;
+  transition: all 0.3s ease;
+}
+
+ /* Logo Styling */
+.logo {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+ .logo:hover {
+  color: var(--accent-hover);
+}
+
+ /* Nav Links  */
+.navbar-nav .nav-link {
+  color: var(--text-main) !important;
+  font-weight: 500;
+  font-size: 16px;
+  padding: 8px 15px !important;
+  transition: color 0.3s ease;
+}
+.navbar-nav .nav-link:hover {
+  color: var(--accent) !important;
+}
+
+ /* Book Now Button  */
+.nav-btn {
+  background-color: var(--accent);
+  color: var(--bg-primary);
+  border: 2px solid var(--accent);
+  padding: 8px 22px;
+  font-weight: 600;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+.nav-btn:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+/* Hamburger Toggler Icon Customization  */
+ .navbar-toggler {
+  border-color: var(--accent) !important;
+}  
+
+
+
+/* --- Hero Section Main (For Desktop/Laptop) --- */
+#hero {
+  min-height: 100vh; /* height: 100vh ki jagah min-height use karein taake content ke sath adjust ho sake */
+  padding: 80px 0;
+  display: flex;
+  /* Content ko vertically center karne ke liye */
+  align-items: center; 
+} 
+
+.content-hero {
+  /* padding-top: 40px; */
+}
+
+.badge-custom {
+  color: var(--text-main);
+  font-size: 22px;
+}
+
+.content-hero h1 {
+  font-weight: bold;
+  font-size: 55px; /* Desktop par bada font acha lagta hai */
+  margin-bottom: 30px;
+}
+
+.content-hero p {
+  margin-bottom: 35px;
+  color: var(--text-muted);
+  font-size: 19px; /* 18px se 19px kiya */
+  line-height: 1.7; /* Text lines ke beech gap barhaya taake premium lage */
+}
+
+/* Button ki height thodi barhane ke liye padding adjust karein */
+.content-hero .btn-hero {
+  padding: 12px 32px; 
+}
+
+ .btn-hero {
+  background-color: var(--accent);
+  color: var(--bg-primary);
+  border: 2px solid var(--accent);
+  padding: 12px 30px; /* Thoda professional padding */
+  font-weight: 600;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+} 
+
+.btn-hero:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}  
+
+.hero-img img {
+  object-fit: cover;
+  width: 100%;
+  height: auto;
+  margin-top: 10px;
+  border-radius: 20px;
+}
+
+/* --- Mobile Responsiveness (Media Query for Mobile Screens) --- */
+@media (max-width: 768px) {
+  #hero {
+    min-height: auto; /* Mobile par screen height ki restriction khatam */
+    padding: 40px 15px; /* Side padding kam taake space bache */
+    text-align: center; /* Mobile par content center align pyara lagta hai */
+  }
+
+  .badge-custom {
+    font-size: 16px; /* Mobile par chota size */
+  }
+
+  .content-hero h1 {
+    font-size: 36px; /* Heading thodi choti taake break na ho ajeeb tarah */
+    margin-bottom: 20px;
+  }
+
+  .content-hero p {
+    font-size: 15px; /* Paragraph size adjusted */
+    margin-bottom: 25px;
+  }
+
+  .hero-img {
+    margin-top: 35px; /* Text aur Image ke beech mein thoda gap */
+  }
+}
+
+/* Section Styling */
+
+.services-section{
+  padding: 60px 20px;
+  max-width: 1200px;
+  /* margin: 0 auto; tabhi kaam karta hai jab aapne element ko koi width ya max-width di ho (jo ke humne upar 1200px di hui hai). */
+  margin: 0 auto;
+}
+
+.section-heading{
+  text-align: center;
+  /* 2.5 × 16px = 40px */
+  /* Agar koi user browser ki settings badal kar text bada karega, toh aapki website ka text bhi uske mutabiq khud hi adjust (scale) ho jayega. */
+  font-size: 2.5rem;  
+  color: var(--text-main);
+  margin-bottom: 40px;
+  font-family: 'Poppins', sans-serif; /* standard clean font */
+}
+
+/* CSS Grid Layout */
+.services-grid{
+  display: grid;
+  /* Yeh screen par 3 barabar size ke vertical columns banata hai */
+  grid-template-columns: repeat(3,1fr);
+  gap: 30px;
+}
+
+/* Individual Service Card */
+.service-card {
+  background-color: var(--bg-card);
+  border-radius: 16px;
+  padding: 40px 30px;
+  text-align: center;
+  /* all: Har cheez par asar karega (background color, border, shadow, etc.).
+   */
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+  /* 0: Shadow left ya right nahi hilegi (center mein rahegi).4px: Shadow card se 4px niche ki taraf dikhegi.15px: Shadow kitni phelee (blur) hogi. */
+
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); /* Slight shadow for premium feel */
+
+}
+
+/* Icon & Typography Inside Card */
+.service-icon {
+  font-size: 2.5rem;
+  color: var(--accent);
+  margin-bottom: 20px;
+  transition: all 0.3s ease;
+}
+
+
+.service-card h4 {
+  font-size: 1.4rem;
+  color: var(--text-main);
+  margin-bottom: 15px;
+  transition: all 0.3s ease;
+}
+
+.service-card p {
+  font-size: 1rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  transition: all 0.3s ease;
+}
+
+
+/* --- The Magic: Hover State Changes --- */
+.service-card:hover {
+  background-color: var(--accent);
+  
+  transform: translateY(-5px); /* Chota sa lift effect code ko modern banata hai */
+  box-shadow: 0 10px 25px rgba(255, 105, 180, 0.3);
+
+}
+
+/* Hover pe card ke andar ka text aur icon white ho jayega for clean visibility */
+.service-card:hover .service-icon,
+.service-card:hover h4,
+.service-card:hover p {
+  color: #FFFFFF;
+}
+
+
+@media (max-width: 992px) {
+  /* For tablets and medium screens: 2 columns */
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  /* For mobile screens: 1 column */
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+  .section-heading {
+    font-size: 2rem;
+  }
+}
+
+
+/* Pricing Section */
+
+/* --- Prices Section Styling --- */
+.prices-section {
+  padding: 60px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Reusing grid concept for consistency */
+.prices-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  align-items: center; /* Featured card thoda bada hai to visual alignment achi lagti hai */
+}
+
+/* Base Pricing Card (Same as service-card) */
+.pricing-card {
+  background-color: var(--bg-card);
+  border-radius: 16px;
+  padding: 40px 30px;
+  text-align: center;
+  /* position: relative; karne ki wajah yeh hai ke hum is card ko ek parent anchor (center point) banana chahte hain. */
+  position: relative;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+
+.pricing-card h4 {
+  font-size: 1.5rem;
+  color: var(--text-main);
+  margin-bottom: 10px;
+}
+
+/* Price Styling */
+.pricing-card .price {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 25px;
+  font-family: 'Playfair Display', serif;
+}
+
+/* Features List Setup */
+.features-list {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 30px;
+  text-align: left; /* Features list left-align achi lagti hai readability ke liye */
+}
+
+
+.features-list li {
+  font-size: 1rem;
+  color: var(--text-main);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Icons styling inside features */
+.features-list li i {
+  color: #2ECC71; /* Green color for available features */
+}
+
+.features-list li i.disabled {
+  color: #c83828; /* Red color for cross icons */
+  opacity: 0.5;
+}
+
+
+.features-list li:has(.disabled) {
+  color: var(--text-muted);
+  text-decoration: line-through; /* Jo feature is plan mein nahi hai uspe line */
+  opacity: 0.7;
+}
+
+/* --- Featured Card (Middle Card) Highlight Rules --- */
+.pricing-card.featured {
+  border: 2px solid var(--accent);
+  transform: scale(1.05); /* Desktop par scale up hoga */
+  background-color: #FFFFFF; /* Isko light pink ki jagah clean white rakha taake standout kare */
+  box-shadow: 0 15px 35px rgba(255, 105, 180, 0.15);
+  z-index: 2; /* Taake shadow baki cards ke upar aaye */
+}
+
+
+/* Most Popular Badge Styling */
+.badge-popular {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--accent);
+  color: #FFFFFF;
+  padding: 6px 18px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 50px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Outline button version for basic & bridal packages */
+.btn-hero .btn-outline {
+  background-color: transparent !important;
+  color: var(--accent) !important;
+  border: 2px solid var(--accent) !important;
+}
+
+.btn-hero .btn-outline:hover {
+  background-color: var(--accent) !important;
+  color: #FFFFFF !important;
+}
+
+
+/* --- Mobile & Tablet Responsive for Pricing --- */
+@media (max-width: 992px) {
+  .prices-grid {
+    grid-template-columns: 1fr; /* Mobile aur tablet dono pe stacked vertical layout */
+    gap: 40px;
+  }
+  
+  .pricing-card.featured {
+    transform: scale(1); /* Mobile pe zoom hata dete hain taake layout fit rahe */
+    margin: 15px 0;
+  }
+}
+
+/* Gallery Section */
+
+.gallery-section {
+  padding: 60px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.gallery-item {
+  border-radius: 12px;
+  overflow: hidden; /* Yeh sabse zaroori hai zoom ko boundary ke andar rakhne ke liye */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  height: 300px; /* Sab images ki height barabar rakhne ke liye */
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Image stretcy ya kharab nahi hogi */
+  transition: transform 0.5s ease; /* Smooth slow-motion zoom effect */
+}
+
+/* --- Karachi Flames Style Hover Effect --- */
+.gallery-item:hover img {
+  transform: scale(1.15); /* Image 15% zoom ho jayegi */
+}
+
+/* Responsive Gallery */
+@media (max-width: 768px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Contactsection */
+/* --- Contact Section --- */
+.contact-section {
+  padding: 60px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.contact-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Half screen info, half screen map */
+  gap: 40px;
+  align-items: start;
+
+}
+
+.contact-info {
+  display: flex;
+  /* Sabko upar se neeche ki taraf line mein lagao */
+  /* Har box ke beech mein 20px ka fasla rakho */
+  flex-direction: column;
+  gap: 20px;
+}
+
+.info-box {
+  background-color: var(--bg-card);
+  padding: 20px;
+  border-radius: 12px;
+   display: flex;
+   /* Agar aapka text do ya teen lines ka ho jaye (jaise lambay address wala text), to icon upar chala jata hai aur ajeeb lagta hai. align-items: center; karne se aapka icon hamesha us box ke bilkul beech (center) mein vertical align rahega, chahe text chota ho ya bada. */
+   align-items: center; 
+   gap: 15px;  
+}
+
+.info-box i {
+  font-size: 1.5rem;
+  color: var(--accent);
+  background: white;
+  padding: 12px;
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.info-box h5 {
+   margin: 0 0 5px 0; 
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.info-box p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* WhatsApp Button (Green Premium Style) */
+.btn-whatsapp {
+  background-color: #25D366;
+  color: white;
+  text-decoration: none;
+  padding: 14px 25px;
+  border-radius: 50px;
+  font-weight: 600;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+}
+
+
+
+/* Google Map Container */
+.contact-map {
+  height: 400px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+/* Responsive Contact */
+@media (max-width: 768px) {
+  .contact-container {
+    grid-template-columns: 1fr; /* Mobile par upar info, neeche map */
+  }
+  .contact-map {
+    height: 300px;
+  }
+}
+
+
+/* --- Footer Styling --- */
+.main-footer {
+  background-color: var(--text-main); /* Dark background for professional contrast */
+  color: #FFFFFF;
+  padding: 40px 20px 20px 20px;
+  text-align: center;
+  margin-top: 60px;
+}
+
+.footer-content h3{
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: var(--bg-card); /* Soft light pink heading */
+}
+
+.footer-content p {
+  font-size: 0.95rem;
+  opacity: 0.8;
+  max-width: 500px;
+
+  /* Top $Right $ Bottom $Left. */
+  /* Yahan Right aur Left par auto kyun lagaya? */
+/* Jab kisi element ko max-width di gayi ho (jaise humne 500px di hai), to Left aur Right par auto likhne se wo element screen ke bilkul center (beech) mein align ho jata hai. */
+  margin: 0 auto 25px auto;
+}
+
+
+/* Social Media Circles */
+.footer-socials {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 30px; 
+}
+
+.footer-socials a {
+   color: var(--text-main);
+  background-color: #FFFFFF;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center; 
+  text-decoration: none;
+  font-size: 1.1rem;
+  transition: all 0.3s ease; 
+}
+
+.footer-socials a:hover {
+  background-color: var(--accent); /* Hover pe pink ho jayenge */
+  color: white;
+  transform: translateY(-3px);
+}
+
+.footer-divider {
+  border-color: rgba(255, 255, 255, 0.1);
+  margin-bottom: 20px;
+}
+
+.copyright {
+  font-size: 0.85rem;
+  opacity: 0.6;
+  margin: 0;
+}
+
+
+/* --- 📱 Mobile Responsiveness for Footer --- */
+@media (max-width: 768px) {
+  .main-footer {
+    padding: 40px 15px 20px 15px; /* Mobile par upar aur neeche ki space thodi kam kar di */
+  }
+
+  .footer-content h3 {
+    font-size: 1.8rem; /* Mobile screen ke mutabiq heading ka size thoda chota kiya */
+    margin-bottom: 10px;
+  }
+
+  .footer-content p {
+    font-size: 0.9rem; /* Text size ko 0.9rem kiya taake screen par bohot bada na lage */
+    max-width: 100%;   /* Mobile par width automatic 100% ho jaye aur side se corners touch na hon */
+    padding: 0 10px;   /* Paragraph ke left/right par thodi padding taake text corners se chipke na */
+    margin-bottom: 20px;
+  }
+
+  .footer-socials {
+    gap: 12px;         /* Icons ke darmiyan gap thoda sa kam kiya */
+    margin-bottom: 25px;
+  }
+
+  .footer-socials a {
+    width: 38px;       /* Mobile par icons ka circle size thoda chota kiya taake responsive lage */
+    height: 38px;
+    font-size: 1rem;
+  }
+  
+  .copyright {
+    font-size: 0.8rem; /* Copyright text thoda mazeed chota kiya jo mobile par subtle lagta hai */
+  }
+}
+
+
